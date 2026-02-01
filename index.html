@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="valentineApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6e6;
+        }
+        .container {
+            margin-top: 100px;
+        }
+        .heart {
+            font-size: 100px;
+            color: red;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        .yes-btn {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        .no-btn {
+            background-color: #333;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body ng-controller="ValentineController">
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Will you be my Valentine? 💖</h1>
+        <div class="buttons">
+            <button class="yes-btn" ng-click="sayYes()">Yes! 😍</button>
+            <button class="no-btn" ng-mouseover="moveNoButton()" ng-click="moveNoButton()">No ☠️</button>
+        </div>
+        <h2 ng-show="response">{{ response }}</h2>
+    </div>
+
+    <script>
+        angular.module('valentineApp', []).controller('ValentineController', function($scope) {
+            $scope.response = "";
+            
+            $scope.sayYes = function() {
+                $scope.response = "Ha Ha I love you too biro 💖🥰";
+            };
+
+            $scope.moveNoButton = function() {
+                let button = document.querySelector('.no-btn');
+                let x = Math.random() * (window.innerWidth - 100);
+                let y = Math.random() * (window.innerHeight - 100);
+                button.style.left = x + 'px';
+                button.style.top = y + 'px';
+            };
+        });
+    </script>
+</body>
+</html>
